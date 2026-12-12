@@ -1,0 +1,61 @@
+
+[1;34m== C1  all containers running[0m
+[1;32mPASS[0m ca.coop
+[1;32mPASS[0m ca.mill
+[1;32mPASS[0m ca.lab
+[1;32mPASS[0m ca.authority
+[1;32mPASS[0m ca.bottler
+[1;32mPASS[0m ca.distributor
+[1;32mPASS[0m ca.retailer
+[1;32mPASS[0m orderer.coop.trace.local
+[1;32mPASS[0m peer0.coop.trace.local
+[1;32mPASS[0m peer0coop_zkpverifier_ccaas
+[1;32mPASS[0m orderer.mill.trace.local
+[1;32mPASS[0m peer0.mill.trace.local
+[1;32mPASS[0m peer0mill_zkpverifier_ccaas
+[1;32mPASS[0m orderer.lab.trace.local
+[1;32mPASS[0m peer0.lab.trace.local
+[1;32mPASS[0m peer0lab_zkpverifier_ccaas
+[1;32mPASS[0m orderer.authority.trace.local
+[1;32mPASS[0m peer0.authority.trace.local
+[1;32mPASS[0m peer0authority_zkpverifier_ccaas
+
+[1;34m== C2  all 4 orderers participate in traceolive as BFT consenters[0m
+[1;32mPASS[0m orderer.coop: active consenter
+[1;32mPASS[0m orderer.mill: active consenter
+[1;32mPASS[0m orderer.lab: active consenter
+[1;32mPASS[0m orderer.authority: active consenter
+
+[1;34m== C3  all 4 peers hold the same ledger height[0m
+heights: 34 34 34 34
+[1;32mPASS[0m equal heights
+
+[1;34m== C4  roles are inside the certificates (read by chaincode in M4)[0m
+[1;32mPASS[0m coop app: role=farmer
+[1;32mPASS[0m mill app: role=mill
+[1;32mPASS[0m lab app: role=laboratory
+[1;32mPASS[0m authority app: role=authority
+[1;32mPASS[0m bottler app: role=bottler
+[1;32mPASS[0m distributor app: role=distributor
+[1;32mPASS[0m retailer app: role=retailer
+[1;32mPASS[0m coop council seat: council=approver
+[1;32mPASS[0m mill council seat: council=approver
+[1;32mPASS[0m lab council seat: council=approver
+[1;32mPASS[0m authority council seat: council=approver
+[1;32mPASS[0m authority reader: role=reader
+
+[1;34m== C5  smoke transactions (submitted by the BOTTLER, an organization without a peer)[0m
+[1;32mPASS[0m peerless org submitted RegisterVK (3 endorsers)
+[1;32mPASS[0m valid proof accepted (endorsers coop, mill, authority)
+[1;32mPASS[0m changed public input rejected: proof rejected: pairing doesn't match
+[1;32mPASS[0m 2 endorsers: commit used policy 3 of 4; validation metadata unavailable to the local decoder ('')
+[1;32mPASS[0m ledger grew by 3 blocks [34 -> 37]; the rejected proof added none
+
+[1;34m== C6  one orderer down: the network still commits (n=4, f=1)[0m
+[1;32mPASS[0m committed with orderer.authority stopped
+
+[1;34m== C7  ledgers agree after recovery[0m
+heights: 38 38 38 38
+[1;32mPASS[0m equal heights
+
+[1;32mM3 ACCEPTANCE: ALL CHECKS PASSED[0m

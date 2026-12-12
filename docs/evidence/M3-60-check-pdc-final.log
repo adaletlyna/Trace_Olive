@@ -1,0 +1,39 @@
+
+[1;34m== P0  collections are part of the committed definition[0m
+[1;32mPASS[0m pdcsmoke committed
+[1;32mPASS[0m peer0coop_pdcsmoke_ccaas running
+[1;32mPASS[0m peer0mill_pdcsmoke_ccaas running
+[1;32mPASS[0m peer0lab_pdcsmoke_ccaas running
+[1;32mPASS[0m peer0authority_pdcsmoke_ccaas running
+
+[1;34m== P1  private write by the LAB, endorsed only by the member peers (lab + authority)[0m
+[1;32mPASS[0m private record written (collection labReports_LabMSP)
+
+[1;34m== P2  members can read the payload[0m
+[1;32mPASS[0m lab reads it on its own peer
+[1;32mPASS[0m authority reads it on its own peer (gossip delivered it)
+
+[1;34m== P3  non-members cannot read the payload[0m
+[1;32mPASS[0m client of coop on peer of coop refused
+[1;32mPASS[0m client of mill on peer of mill refused
+[1;32mPASS[0m client of bottler on peer of coop refused
+[1;32mPASS[0m client of lab on peer of coop refused
+
+[1;34m== P4  the HASH of the private record is visible to every organization[0m
+[1;32mPASS[0m coop sees the correct SHA-256
+[1;32mPASS[0m mill sees the correct SHA-256
+
+[1;34m== P5  confidentiality on the channel: the plaintext is not in any block written by the private write[0m
+[1;32mPASS[0m no plaintext in blocks 44..44
+
+[1;34m== P6  public second step endorsed by 3 of 4 (including NON-members) using only the hash[0m
+[1;32mPASS[0m certification committed with endorsers coop, mill, lab
+[1;32mPASS[0m public state holds only the hash
+
+[1;34m== P7  wrong report hash is rejected[0m
+[1;32mPASS[0m mismatch rejected: does not match the claimed report hash
+
+[1;34m== P8  a non-member organization cannot write the collection[0m
+[1;32mPASS[0m bottler refused: does not have write access permission on privatedata in chaincodeName:pdcsmoke collectionName: labReports_LabMSP
+
+[1;32mPDC CHECKS: ALL PASSED[0m
