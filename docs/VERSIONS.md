@@ -24,3 +24,8 @@ Finding: orderers stalled once after ~8 h idle; docker restart fixed it; cause n
 gnark: github.com/consensys/gnark v0.16.5
 gnark-crypto: github.com/consensys/gnark-crypto v0.22.1-0.20261109214502-1b28c4e97311
 Gnark spike (cubic circuit, BN254, Groth16): valid proof verifies, changed public input rejected, serialization round trip OK
+
+## M2 result (2026-12-12)
+- Gnark v0.16.5 Groth16/BN254 verification inside Go chaincode (CCaaS, Go 1.26.12) on Fabric 3.1.5, channel traceolive.
+- Valid proof committed on both peers; changed public input, tampered proof and unknown rule rejected at endorsement; no block added by rejections.
+- Toy circuit only; timings are not KPIs. Evidence: docs/evidence/M2-*.
