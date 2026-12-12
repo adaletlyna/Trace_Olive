@@ -1,0 +1,26 @@
+##### heights at start
+org1 peer "height":14
+org2 peer "height":14
+##### R: register key cubic-v1 (expect success)
+exit=0
+org1 peer "height":15
+org2 peer "height":15
+##### T1: valid proof (expect success, height +1)
+exit=0
+org1 peer "height":16
+org2 peer "height":16
+##### T2: changed public input (expect REJECT, no new block)
+Error: endorsement failure during invoke. response: status:500 message:"proof rejected: pairing doesn't match"
+exit=1
+org1 peer "height":16
+org2 peer "height":16
+##### T3: tampered proof (expect REJECT, no new block)
+Error: endorsement failure during invoke. response: status:500 message:"proof rejected (cannot decode): invalid point: subgroup check failed"
+exit=1
+org1 peer "height":16
+org2 peer "height":16
+##### T4: unknown rule (expect REJECT, no new block)
+Error: endorsement failure during invoke. response: status:500 message:"rule nope-v9 is not registered"
+exit=1
+org1 peer "height":16
+org2 peer "height":16
