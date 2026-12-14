@@ -1,0 +1,25 @@
+
+[1;34m== G  gateway is read-only[0m
+[1;32mPASS[0m healthz
+[1;32mPASS[0m POST refused (405)
+[1;32mPASS[0m invalid lot id -> 400
+[1;32mPASS[0m unknown lot -> 404
+[1;32mPASS[0m gateway source has no transaction-submit call
+
+[1;34m== F  QR page and API[0m
+[1;32mPASS[0m API 200
+[1;32mPASS[0m page data equals the committed ledger (AT_RETAILER RetailerMSP true)
+[1;32mPASS[0m API has no measurements, salt, commitment, proof or report id
+[1;32mPASS[0m HTML page shows the lot and 'Verified'
+[1;32mPASS[0m HTML has no private details
+[1;32mPASS[0m unknown lot -> 404 page
+[1;32mPASS[0m invalid code -> 400
+[1;32mPASS[0m Flask exposes no write endpoint (POST 405)
+[1;32mPASS[0m QR image generated
+
+[1;34m== R  restart behaviour (the ledger, not the app, holds the state)[0m
+[1;32mPASS[0m gateway down -> clear 502, no stale or invented data
+[1;32mPASS[0m gateway restarted -> same lot served again
+
+[1;32mM5 CHECKS PASSED[0m
+Terminated

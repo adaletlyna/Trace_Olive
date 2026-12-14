@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace Olive – lot record</title>
+<style>
+:root{--bg:#f6f4ec;--card:#fff;--ink:#222a1f;--mut:#5d6657;--ok:#2f6b2f;--line:#dcd8c8;--acc:#5b6b2b}
+@media (prefers-color-scheme:dark){:root{--bg:#161a14;--card:#20261d;--ink:#eef0e8;--mut:#a9b2a0;--ok:#8fd08f;--line:#38412f;--acc:#b9c86a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.25rem 16px 3rem}
+h1{font-size:1.3rem;margin:.2rem 0 1rem;color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0}dt{color:var(--mut)}dd{margin:0;word-break:break-word}
+.badge{display:inline-block;padding:.15rem .6rem;border-radius:99px;border:1px solid var(--ok);color:var(--ok);font-weight:600}
+ol{margin:.2rem 0 0;padding-left:1.2rem}li{margin:.3rem 0}small,.note{color:var(--mut)}
+</style></head><body><main>
+<h1>Trace Olive</h1>
+{% if message %}<div class="card"><p>{{ message }}</p></div>
+{% else %}
+<div class="card"><dl>
+<dt>Lot</dt><dd>{{ view.lotId }}</dd>
+<dt>Oil batch</dt><dd>{{ view.oilBatchId }}</dd>
+<dt>Bottled by</dt><dd>{{ view.bottler }}</dd>
+<dt>Bottling date</dt><dd>{{ view.bottlingDate }}</dd>
+<dt>Best before</dt><dd>{{ view.bestBefore }}</dd>
+<dt>Status</dt><dd>{{ view.state }}</dd>
+<dt>Held by</dt><dd>{{ view.custodian }}</dd></dl></div>
+<div class="card"><strong>Quality</strong><p>
+{% if view.quality.zkpVerified %}<span class="badge">Verified</span> The laboratory proved that the oil meets rule {{ view.quality.ruleId }} v{{ view.quality.ruleVersion }}.
+{% else %}<span class="badge" style="color:var(--mut);border-color:var(--line)">Not verified</span>{% endif %}</p>
+{% if view.quality.laboratory %}<small>Laboratory {{ view.quality.laboratory }} · {{ view.quality.certifiedAt }}</small>{% endif %}</div>
+<div class="card"><strong>Custody history</strong><ol>
+{% for e in view.custodyHistory %}<li>{{ e.custodian }} <small>since {{ e.since }}</small></li>{% endfor %}</ol></div>
+<p class="note">Prototype: TEST-ONLY quality thresholds, not a regulatory certification.</p>
+{% endif %}
+</main></body></html>
