@@ -1,0 +1,11 @@
+run,op,ms,rc,visible_on_return
+1,RegisterOilBatch,86,0,1
+1,prove_cli,271,0,0
+1,SubmitLabReport,104,0,1
+1,CertifyQuality,107,0,0
+1,CreateBottledLot,90,0,1
+1,InitiateTransfer,80,0,0
+1,AcceptTransfer,87,0,1
+1,InitiateTransfer,123,0,0
+1,AcceptTransfer,87,0,1
+inv,CertifyQuality_afterRejections,134,0,1

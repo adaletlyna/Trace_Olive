@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-14T03:31:23+01:00", "kernel": "6.6.87.2-microsoft-standard-WSL2", "cpus": 12, "memMB": 7755,
+  "docker": "28.5.1", "go": "go1.26.12",
+  "fabric": "v3.1.5",
+  "chaincodeSequence": "5",
+  "K": 1, "N": 24, "M": 20, "orderers": 4, "consensus": "SmartBFT", "run": "1214033123"
+}

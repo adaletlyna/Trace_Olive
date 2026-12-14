@@ -1,0 +1,11 @@
+{
+  "_note": "PROPOSED acceptance targets for a laptop prototype. They are design choices to be confirmed by the team, not values from the project documents and not results.",
+  "proofGenerationMedianMs": 10000,
+  "onChainVerificationMedianMs": 500,
+  "endToEndLatencyP95Ms": 10000,
+  "validPipelineSuccessRatePct": 100,
+  "invalidProofRejectionRatePct": 100,
+  "unauthorizedAccessRefusedPct": 100,
+  "peerLedgerConsistency": "all peers identical",
+  "indexerRebuildDigestEqual": "yes"
+}

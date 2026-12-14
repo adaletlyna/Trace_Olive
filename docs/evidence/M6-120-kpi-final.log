@@ -1,0 +1,37 @@
+
+[1;34m== K0  test setup[0m
+{
+  "date": "2026-12-14T03:31:23+01:00", "kernel": "6.6.87.2-microsoft-standard-WSL2", "cpus": 12, "memMB": 7755,
+  "docker": "28.5.1", "go": "go1.26.12",
+  "fabric": "v3.1.5",
+  "chaincodeSequence": "5",
+  "K": 1, "N": 24, "M": 20, "orderers": 4, "consensus": "SmartBFT", "run": "1214033123"
+}
+
+[1;34m== K1  proof generation and verification time (zkbench, in-process, same code path as the chaincode)[0m
+[1;32mPASS[0m zkbench done
+
+[1;34m== K2  end-to-end latency: 1 full pipelines (register, prove, submit, certify, bottle, 2 custody transfers)[0m
+pipeline 1/1 done
+
+[1;34m== K3  invalid-proof rejection: 20 tampered proofs against one prepared report, then the valid proof[0m
+[1;32mPASS[0m 20/20 tampered proofs rejected by the chaincode
+[1;32mPASS[0m rejections never reached the ledger (height unchanged: 192)
+[1;32mPASS[0m the valid proof is still accepted afterwards
+
+[1;34m== K4  throughput (RegisterOilBatch, distinct keys, N=24 per level, CLI clients in parallel)[0m
+  c=1: 24/24 committed in 2967 ms
+  c=2: 24/24 committed in 1436 ms
+  c=4: 24/24 committed in 814 ms
+  c=8: 24/24 committed in 953 ms
+
+[1;34m== K6  peer ledger consistency[0m
+coop 248 gMB4i+74/3VlHVRhMSaAdhvcVf8wcsipSu5A1l/e1gg=
+mill 248 gMB4i+74/3VlHVRhMSaAdhvcVf8wcsipSu5A1l/e1gg=
+lab 248 gMB4i+74/3VlHVRhMSaAdhvcVf8wcsipSu5A1l/e1gg=
+authority 248 gMB4i+74/3VlHVRhMSaAdhvcVf8wcsipSu5A1l/e1gg=
+[1;32mPASS[0m all peers have the same height and current block hash
+
+[1;34m== K7  report[0m
+wrote /home/asus/TraceOlive/docs/evidence/M6-kpi-20261214-0331/REPORT.md
+KPI run finished without failed checks

@@ -1,0 +1,24 @@
+
+[1;34m== I1  rebuild from block 0 (PostgreSQL emptied first)[0m
+2026/12/14 02:55:45 streaming events from block 0
+indexed 60 new events; digest 463f60f6968c204ba836c67b8bb66528ec07e8445f333a0c626cc6e1fbb4b330
+[1;32mPASS[0m indexed 60 committed events
+
+[1;34m== I2  view equals the chaincode state[0m
+verified 22 objects, 0 mismatches
+[1;32mPASS[0m every lot and batch in the view matches the ledger
+
+[1;34m== I3  a second rebuild gives the identical view (deterministic, rebuildable)[0m
+[1;32mPASS[0m digest identical after rebuild (463f60f6968c204ba836c67b8bb66528ec07e8445f333a0c626cc6e1fbb4b330)
+
+[1;34m== I4  restart safety: catching up again changes nothing[0m
+[1;32mPASS[0m re-delivered events are not applied twice
+
+[1;34m== I5  new transaction is picked up after restart[0m
+[1;32mPASS[0m batch IDX-1214025611 appeared in the view after catch-up
+
+[1;34m== I6  search API (PostgreSQL view)[0m
+[1;32mPASS[0m search by state returns lots
+[1;32mPASS[0m injection-style parameter is treated as data (empty result)
+
+[1;32mM6 INDEXER CHECKS PASSED[0m
