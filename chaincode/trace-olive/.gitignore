@@ -1,0 +1,4 @@
+zk-artifacts/
+out/
+go.sum.bak
+bin/

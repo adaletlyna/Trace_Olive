@@ -1,0 +1,85 @@
+run id 1213222034  (batches OB-1213222034-1 OB-1213222034-2, lot LOT-1213222034)
+rule evoo-test: proposing version 6
+
+[1;34m== S1  council: rule and verifying key (no Platform MSP; council seats are consortium identities)[0m
+[1;32mPASS[0m mill proposes evoo-test v6 with its verifying key
+[1;32mPASS[0m bottler cannot approve a rule  [rejected: council|may not call]
+[1;32mPASS[0m approval with a wrong content hash  [rejected: content hash]
+[1;32mPASS[0m a non-council identity (coop app) cannot approve  [rejected: council]
+[1;32mPASS[0m council seat of coop approves (1/3)
+[1;32mPASS[0m coop cannot approve twice  [rejected: already approved]
+[1;32mPASS[0m council seat of mill approves (2/3)
+[1;32mPASS[0m rule is still not active after 2 approvals
+[1;32mPASS[0m council seat of lab approves (3/3) and activates
+[1;32mPASS[0m rule v6 is ACTIVE
+
+[1;34m== S2  oil batches[0m
+[1;32mPASS[0m mill registers OB-1213222034-1
+[1;32mPASS[0m mill registers OB-1213222034-2
+[1;32mPASS[0m cooperative (farmer role) cannot register batches  [rejected: may not call]
+[1;32mPASS[0m duplicate batch id  [rejected: already exists]
+[1;32mPASS[0m empty batch id  [rejected: invalid]
+[1;32mPASS[0m OB-1213222034-1 is PROCESSED
+
+[1;34m== S3  bottling is impossible before a verified quality report[0m
+[1;32mPASS[0m bottler cannot bottle an untested batch  [rejected: not TESTED]
+
+[1;34m== S4  laboratory: Groth16 proof, private report, verification inside the chaincode[0m
+[1;32mPASS[0m prover refuses to prove an over-threshold measurement
+[1;32mPASS[0m mill cannot submit a laboratory report  [rejected: may not call]
+[1;32mPASS[0m report whose commitment belongs to another batch  [rejected: commitment does not open]
+[1;32mPASS[0m lab submits private report R-1213222034-1 (endorsed by lab+authority only)
+[1;32mPASS[0m lab submits private report R-1213222034-2
+[1;32mPASS[0m wrong report hash  [rejected: report hash does not match]
+[1;32mPASS[0m wrong rule version  [rejected: not the active]
+[1;32mPASS[0m changed commitment  [rejected: commitment does not match]
+[1;32mPASS[0m tampered proof  [rejected: proof rejected|cannot decode]
+[1;32mPASS[0m proof of OB-1213222034-1 replayed on OB-1213222034-2  [rejected: proof rejected]
+[1;32mPASS[0m mill cannot certify quality  [rejected: may not call]
+[1;32mPASS[0m claim without a private report  [rejected: no private report]
+[1;32mPASS[0m after all rejections OB-1213222034-1 is still PROCESSED
+[1;32mPASS[0m lab certifies OB-1213222034-1: proof verified by 3 peers
+[1;32mPASS[0m OB-1213222034-1 is TESTED with zkpVerified
+[1;32mPASS[0m a TESTED batch cannot be certified again  [rejected: only a PROCESSED]
+[1;32mPASS[0m OB-1213222034-2 still cannot be bottled  [rejected: not TESTED]
+
+[1;34m== S5  bottling[0m
+[1;32mPASS[0m distributor cannot bottle  [rejected: may not call]
+[1;32mPASS[0m volume above what is left of the batch  [rejected: exceeds]
+[1;32mPASS[0m bottler creates LOT-1213222034 (600 x 500 ml) and is its first custodian
+[1;32mPASS[0m custodian is BottlerMSP, state BOTTLED
+[1;32mPASS[0m 700000 ml remain in the batch
+
+[1;34m== S6  custody: bottler -> distributor -> retailer (two-step)[0m
+[1;32mPASS[0m distributor is not the custodian yet  [rejected: current custodian]
+[1;32mPASS[0m bottler cannot skip the distributor  [rejected: authorized recipient]
+[1;32mPASS[0m bottler initiates the transfer to DistributorMSP
+[1;32mPASS[0m custody has NOT changed yet
+[1;32mPASS[0m only one pending transfer per lot  [rejected: pending transfer]
+[1;32mPASS[0m retailer cannot accept a transfer addressed to the distributor  [rejected: recipient|may not]
+[1;32mPASS[0m bottler cannot accept its own transfer  [rejected: may not call]
+[1;32mPASS[0m distributor accepts
+[1;32mPASS[0m lot is IN_DISTRIBUTION, custodian DistributorMSP
+[1;32mPASS[0m former custodian can no longer transfer  [rejected: current custodian]
+[1;32mPASS[0m transfer cannot be accepted twice  [rejected: not PENDING]
+[1;32mPASS[0m distributor initiates the transfer to RetailerMSP
+[1;32mPASS[0m retailer accepts
+[1;32mPASS[0m lot is AT_RETAILER, custodian RetailerMSP
+
+[1;34m== S7  consumer view (read-only service identity, limited subset)[0m
+{"lotId":"LOT-1213222034","oilBatchId":"OB-1213222034-1","bottler":"BottlerMSP","bottlingDate":"2026-12-01","bestBefore":"2028-12-01","state":"AT_RETAILER","custodian":"RetailerMSP","quality":{"status":"TESTED","ruleId":"evoo-test","ruleVersion":6,"laboratory":"LabMSP","certifiedAt":"2026-12-13T21:20:57Z","zkpVerified":true},"custodyHistory":[{"custodian":"BottlerMSP","since":"2026-12-13T21:21:01Z","via":"BOTTLING"},{"custodian":"DistributorMSP","since":"2026-12-13T21:21:06Z","via":"CU-LOT-1213222034-0001"},{"custodian":"RetailerMSP","since":"2026-12-13T21:21:12Z","via":"CU-LOT-1213222034-0002"}]}
+[1;32mPASS[0m view shows quality status with zkpVerified
+[1;32mPASS[0m view shows the current custodian
+[1;32mPASS[0m view shows 3 custody entries
+[1;32mPASS[0m public view contains no measurements, salt, commitment or report id
+[1;32mPASS[0m the reader identity cannot write  [rejected: may not call]
+
+[1;34m== S8  confidentiality of the laboratory report[0m
+[1;32mPASS[0m public report record has no measurements or salt
+[1;32mPASS[0m lab reads its report on its own peer
+[1;32mPASS[0m authority reads it on its own peer
+[1;32mPASS[0m authority READER identity is refused (role check)  [refused: may not call]
+[1;32mPASS[0m cooperative peer cannot read the report  [refused: ]
+[1;32mPASS[0m mill cannot read the report  [refused: ]
+
+[1;32mM4 SCENARIO: ALL CHECKS PASSED[0m

@@ -6,6 +6,7 @@ BUILD="$NET/build"
 CHANNEL=traceolive
 CC=zkpverifier            # M3 smoke chaincode (the M2 verifier). Replaced by the scenario chaincode in M4.
 CC_VER=1.0
+CC_SEQ="${CC_SEQ:-1}"
 CC_SRC="${CC_SRC:-$HOME/TraceOlive/chaincode/zkp-verifier-spike}"
 ARTIFACTS="${ARTIFACTS:-$HOME/TraceOlive/zkp-spike/artifacts}"
 
